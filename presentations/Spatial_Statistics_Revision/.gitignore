@@ -1,0 +1,5 @@
+__pycache__/
+render/
+results/*.rds
+results/analysis.log
+textboxes.json

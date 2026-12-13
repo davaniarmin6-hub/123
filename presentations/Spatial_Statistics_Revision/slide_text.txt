@@ -1,0 +1,561 @@
+SLIDE 1
+
+
+SAPIENZA
+UNIVERSITÀ DI ROMA
+How much does accounting for parameter
+uncertainty affect spatial prediction and
+the assessment of predictive uncertainty?
+Rainfall in Basilicata and Calabria · 1970
+Maximum Likelihood kriging → Bayesian kriging
+Mojtaba Alinejad
+Professor: Giovanna Jona Lasinio
+Spatial Statistics · Homework 4 & revised Homework 5
+01 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 2
+
+
+QUESTION & DATA
+Predict rainfall where no gauge is available
+HW4 pp. 1–4; revised HW5 pp. 1–3. Same 1970 observations and 1,005-point land grid.
+189 stations → 1,005 grid locations
+Annual rainfall, elevation and projected coordinates. Uneven
+sampling across an elongated region.
+
+HW4: choose the model structure
+Specify candidates, estimate by ML, select by predictive validation.
+
+HW5: change the inferential approach
+Retain log rainfall + elevation + spherical covariance. Use Bayesian
+estimation and prediction.
+02 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 3
+
+
+HW4 | MAIN EXPLORATORY FINDING
+Elevation explains part of the spatial variability in rainfall
+HW4 p. 4. Descriptive association; the scatterplot does not establish a causal effect.
+
+Correlation = 0.43
+Higher stations tend to be
+wetter.
+Substantial variation remains
+at similar elevations.
+
+Elevation is a covariate; remaining spatial dependence belongs in the residual model.
+03 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 4
+
+
+HW4 | GAUSSIAN WORKING ASSUMPTION
+Log residuals are more symmetric; symmetry is not Gaussianity
+New diagnostic: spatial parametric bootstrap of Shapiro–Wilk W (9,999 simulations). See analysis notes for assumptions.
+Original scale · skewness 0.89
+Log scale · skewness -0.10
+
+W = 0.947 · spatially calibrated p = 0.0002
+
+W = 0.989 · spatially calibrated p = 0.2925
+
+Raw-scale null rejected; log-scale null not rejected. This is not proof of joint Gaussianity.
+04 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 5
+
+
+HW4 | MODELLING CHOICES
+Twelve candidates separate scale, trend and covariance choices
+HW4 pp. 5–7. Matérn κ = 1.5 was specified before validation; it was not estimated.
+
+2 response scales
+Original rainfall
+Log rainfall
+
+2 mean structures
+Elevation
+Elevation + east + north
+
+3 covariance families
+Exponential
+Spherical
+Matérn, κ = 1.5
+×
+×
+
+Why fix Matérn smoothness at κ = 1.5?
+A smoother alternative to exponential covariance. κ = 0.5 would duplicate the exponential; κ = 1.5
+assumes one mean-square derivative.
+
+Fixing κ keeps the comparison manageable, but does not estimate smoothness from these data.
+05 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 6
+
+
+HW4 | WHAT THE SCORES MEASURE
+The criterion reflects the prediction target
+Same five folds, seed 3996; refit ML and krige within training folds. CRPS added in this revision.
+
+95% Interval Score
+Primary: central 95% predictive
+intervals.
+
+RMSE
+Predictive means; larger errors
+receive more weight.
+
+CRPS
+The full predictive distribution.
+
+Criterion
+
+Preferred model
+
+Score (mm)
+
+95% Interval Score
+
+Log + elevation + spherical
+
+1009.55
+
+RMSE
+
+Log + elevation + spherical
+
+195.42
+
+CRPS
+
+Log + elevation + exponential
+
+98.66
+
+No exact IS tie occurred. Near ties call for judging effect size and stability, not a tie-break rule.
+06 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 7
+
+
+HW4 | INTERPRET THE MODEL COMPARISON
+Response scale matters more than the leading covariance choice
+All 12 published IS/RMSE scores reproduced. CRPS is a new supplementary comparison on the same held-out predictions.
+
+Every log model
+outperforms every
+original-scale model
+Only 0.60% separates the two
+best IS scores.
+CRPS prefers exponential by
+only 0.11% over spherical.
+
+Spherical is a reasonable working choice; the scores do not establish a uniquely best family.
+07 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 8
+
+
+HW4 | SELECTED MODEL & PREDICTIONS
+The fitted spatial model gives a rainfall surface
+HW4 pp. 8–14. Final ML fit uses all 189 observations. Map shows predicted means (mm).
+
+Range 108.9 km · Nugget 0.0194
+Partial sill 0.1363 · Total sill 0.1557
+Variance units: squared log rainfall
+
+Elevation association: about 4.05% higher median rainfall per 100 m, within the fitted trend.
+08 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 9
+
+
+HW5 | CHANGE INFERENCE, RETAIN THE STRUCTURE
+Represent parameter uncertainty in the predictive distribution
+Revised HW5 pp. 2–6. Same log-elevation-spherical structure; priors fixed across validation folds.
+
+The joint posterior describes uncertainty about unknown parameters.
+Prediction integrates conditional predictive distributions over that posterior.
+
+Modelling choice
+
+Prior used
+
+Trend coefficients
+
+Flat prior for intercept and elevation slope
+
+Partial sill
+
+Scaled inverse-χ²: df = 4, scale = 0.1
+
+Range
+
+10, 30, …, 610 km; weights ∝ exp(−range / 150)
+
+Nugget / partial sill
+
+Uniform on 0, 0.05, …, 1.5
+
+Each validation fold has its own training posterior; the final posterior uses all 189 stations.
+09 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 10
+
+
+HW5 | WHAT IS IDENTIFIED BY THE DATA?
+The range remains uncertain even after using all stations
+Revised HW5 p. 7. Posterior medians and equal-tailed 95% credible intervals, conditional on the selected model.
+
+Parameter
+
+ML estimate
+
+Posterior median
+
+95% credible interval
+
+Intercept
+
+6.270
+
+6.231
+
+5.693–6.564
+
+Elevation / 1,000 m
+
+0.397
+
+0.409
+
+0.276–0.540
+
+Partial sill
+
+0.136
+
+0.160
+
+0.082–0.410
+
+Nugget
+
+0.019
+
+0.022
+
+0.012–0.034
+
+Range (km)
+
+108.9
+
+150
+
+90–370
+Several range–variance combinations remain plausible.
+Range and partial sill have posterior correlation ≈ 0.79.
+
+Uncertain covariance parameters do not automatically imply very different spatial predictions.
+10 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 11
+
+
+HW5 | PRIOR SENSITIVITY
+The range shifts; the elevation association is more stable
+Revised HW5 pp. 11–13. Full-data prior sensitivity check; no new validation was run for the alternative prior.
+
+Posterior summary
+
+Main prior
+scale 150 km
+
+Alternative prior
+scale 75 km
+
+Median range
+
+150 km
+
+130 km
+
+95% credible interval for range
+
+90–370 km
+
+70–290 km
+
+Median elevation coefficient
+
+0.409
+
+0.407
+
+Different parameters are informed differently by the data.
+Long-distance covariance is less firmly determined; the positive elevation association persists.
+
+Sensitivity is parameter-specific. This check does not show that the entire analysis is prior-driven.
+11 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 12
+
+
+HW5 | PREDICTIVE PERFORMANCE
+Probabilistic scoring improves more than the point forecast
+Revised HW5 pp. 6–7. Same five folds; point predictions compared using median-based MAE.
+
+Measure
+
+Maximum Likelihood
+kriging
+
+Bayesian
+kriging
+
+95% Interval Score ↓
+
+1,009.55
+
+980.65
+
+MAE (mm) ↓
+
+134.94
+
+134.22
+
+Coverage (target 95%)
+
+92.59%
+
+93.65%
+IS: −2.86%
+MAE: −0.72 mm
+Only two additional stations fall inside the 95% intervals.
+Lower Bayesian IS
+in 3 of 5 folds.
+
+A modest change in predictive uncertainty can improve IS while central predictions stay similar.
+12 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 13
+
+
+HW5 | MAPS & LIMITATIONS
+The median rainfall maps are very similar
+Revised HW5 pp. 14–16. Both maps show predictive medians in mm, using the same colour scale.
+
+Maximum Likelihood kriging
+
+Bayesian kriging
+
+Similar medians do not mean identical predictive distributions. Extrapolation remains uncertain.
+13 / 14
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 14
+
+
+ANSWER TO THE PRESENTATION QUESTION
+Parameter uncertainty matters, but the predictive gains are modest
+Findings are conditional on this dataset, selected model structure, priors and validation split.
+
+01
+Transformation mattered most
+All log models had better IS than all original-scale models.
+
+02
+Range is not precisely identified
+Its posterior is dispersed and prior-sensitive; elevation is more stable.
+
+03
+Prediction changes are modest
+IS improves 2.86%; MAE improves 0.72 mm; median maps stay similar.
+Limits: one random split; selection uncertainty omitted; extrapolation not validated.
+Next: repeated and spatial validation, plus broader prior sensitivity checks.
+14 / 14
