@@ -1,4 +1,4 @@
-"""Build the 14-slide presentation from report figures and audited calculations."""
+"""Build the 15-slide presentation from report figures and audited calculations."""
 from drawing import *
 from PIL import Image
 import pandas as pd
@@ -196,33 +196,52 @@ tx(s,'MAE: −0.72 mm',417,463,359,31,True,B)
 tx(s,'Only two additional stations fall inside the 95% intervals.',66,519,712,23,max_h=64)
 tx(s,'Lower Bayesian IS\nin 3 of 5 folds.',844,496,368,25,True,TEAL,max_h=79)
 take(s,'A modest change in predictive uncertainty can improve IS while central predictions stay similar.',size=23)
-note(s,'Bayesian interval score improves by 28.90 mm, or 2.86 percent. Median-based MAE improves by only 0.72 mm, from 134.94 to 134.22. Coverage moves from 175 of 189 observations to 177 of 189, closer to but still below 95 percent. The right-hand chart shows fold-specific interval-score improvement; negative bars are folds where Bayesian scores are worse. Only three of five folds favour Bayesian IS. The central predictions barely change, whereas integrating parameter uncertainty changes the predictive distribution enough to improve interval scoring modestly on this split. These overlapping training folds are not independent replicates for a significance test. Scores do not prove exact calibration or universal improvement.',90)
+note(s,'Bayesian interval score improves by 28.90 mm, or 2.86 percent. Median-based MAE improves by only 0.72 mm, from 134.94 to 134.22. Coverage moves from 175 of 189 observations to 177 of 189, closer to but still below 95 percent. The right-hand chart shows fold-specific interval-score improvement; negative bars are folds where Bayesian scores are worse. Only three of five folds favour Bayesian IS. The central predictions barely change, whereas integrating parameter uncertainty changes the predictive distribution enough to improve interval scoring modestly on this split. These overlapping training folds are not independent replicates for a significance test. Scores do not prove exact calibration or universal improvement.',65)
 
-# 13
+# 13: training-only interval calibration, original outer partition.
+s=new('FOLLOW-UP | INTERVAL CALIBRATION','Can calibrating ML intervals improve the score?','Original five-fold partition (seed 3996). Calibration uses training data only; lower Interval Score is better.')
+rect(s,52,148,1176,103,LIGHT)
+tx(s,'Why investigate calibration?',72,163,1136,26,True,B)
+tx(s,'Close ML–Bayesian results prompted a check: can ML reduce penalties for observations outside its intervals?',72,205,1136,23,max_h=65)
+tx(s,'Keep ML predictive medians fixed. Tune log-scale predictive spread.',65,274,1150,26,True,B)
+for x,w,h,b in [(52,362,'1  TRAIN','Inner cross-validation chooses the spread adjustment with the lowest IS.'),(459,362,'2  FREEZE','Keep that adjustment fixed before evaluating the held-out fold.'),(866,362,'3  TEST','Score the adjusted intervals on the original outer test fold.')]:
+ rect(s,x,323,w,160,LIGHT,True)
+ tx(s,h,x+20,342,w-40,25,True,B)
+ tx(s,b,x+20,389,w-40,21,max_h=88)
+arrow(s,422,403,450);arrow(s,829,403,857)
+cal=pd.read_csv(ROOT/'results/calibration_original_scores.csv').set_index('Method')
+for j,(key,label) in enumerate([('ML','ML kriging'),('Calibrated ML','Calibrated ML kriging'),('Bayesian','Bayesian kriging')]):
+ x=52+407*j;rect(s,x,503,362,76,PALE if key=='Bayesian' else LIGHT)
+ tx(s,label,x+16,513,330,21,True,B)
+ tx(s,f"IS = {cal.loc[key,'IS']:,.2f}",x+16,543,330,26,True,B)
+take(s,'Calibration improved ML; Bayesian had the lowest IS of the three methods on this split.',size=23)
+note(s,'This follow-up asks whether adjusting ML intervals can reduce the difference in Interval Score. The score balances interval width against the distance of an observation outside the interval, with penalty factor 40 for a 95 percent interval. For each original outer training set, three repetitions of inner five-fold CV provide out-of-fold predictions. A single multiplier of log-scale predictive standard deviation, constrained to 1 through 3, is selected to minimise inner mean IS in millimetres. It is frozen before outer-test scoring. The median exp(m) stays fixed; interval limits become exp(m plus or minus 1.96 times the adjusted standard deviation). The original split gives IS 1009.55 for ML, 1002.56 for calibrated ML and 980.65 for Bayesian. Calibration improves ML by 0.69 percent, but Bayesian retains the lowest IS on this partition. ML point-prediction MAE and median-based RMSE are unchanged. This is a supplementary postprocessing method, not Bayesian parameter integration or a guarantee of 95 percent coverage. The result is explicitly limited to this partition and this score.',55)
+
+# 14
 s=new('HW5 | MAPS & LIMITATIONS','The median rainfall maps are very similar','Revised HW5 pp. 14–16. Both maps show predictive medians in mm, using the same colour scale.')
 for j,(name,title) in enumerate([('ml_median_map.png','Maximum Likelihood kriging'),('bayes_median_map.png','Bayesian kriging')]):
  x=52+601*j;rect(s,x,142,575,440,WHITE,True);tx(s,title,x+18,155,539,26,True,B,align=PP_ALIGN.CENTER)
  picture(s,name,x+25,195,525,379,crop_top=.088)
 take(s,'Similar medians do not mean identical predictive distributions. Extrapolation remains uncertain.',size=23)
-note(s,'The two maps show predictive medians on the same scale. Their broad rainfall patterns are very similar, matching the very small MAE improvement. Similar central predictions do not imply identical distributions or parameter certainty. The model still extrapolates geographically and in elevation at some grid points, and Bayesian parameter integration does not correct a wrong mean or covariance model. Random-fold validation mainly measures prediction within the observed network. There are no observed rainfall values at the 1005 grid points with which to score these maps. The requested map-symbol key remains omitted.',65)
+note(s,'The two maps show predictive medians on the same scale. Their broad rainfall patterns are very similar, matching the very small MAE improvement. Similar central predictions do not imply identical distributions or parameter certainty. The model still extrapolates geographically and in elevation at some grid points, and Bayesian parameter integration does not correct a wrong mean or covariance model. Random-fold validation mainly measures prediction within the observed network. There are no observed rainfall values at the 1005 grid points with which to score these maps. The requested map-symbol key remains omitted.',55)
 
-# 14
+# 15
 s=new('ANSWER TO THE PRESENTATION QUESTION','Parameter uncertainty matters, but the predictive gains are modest','Findings are conditional on this dataset, selected model structure, priors and validation split.')
-rows=[('01','Transformation mattered most','All log models had better IS than all original-scale models.'),('02','Range is not precisely identified','Its posterior is dispersed and prior-sensitive; elevation is more stable.'),('03','Prediction changes are modest','IS improves 2.86%; MAE improves 0.72 mm; median maps stay similar.')]
+rows=[('01','Transformation mattered most','All log models had better IS than all original-scale models.'),('02','Range is not precisely identified','Its posterior is dispersed and prior-sensitive; elevation is more stable.'),('03','Gains remain modest on the original split','Bayesian has the lowest IS, including against calibrated ML; maps stay similar.')]
 for j,(n,h,b) in enumerate(rows):
  y=152+125*j;rect(s,52,y,1176,108,LIGHT)
  tx(s,n,72,y+21,75,38,True,B);tx(s,h,164,y+14,1042,28,True,B);tx(s,b,164,y+59,1042,24,max_h=39)
-tx(s,'Limits: one random split; selection uncertainty omitted; extrapolation not validated.',65,548,1150,23,color=MUTED,max_h=61)
-tx(s,'Next: repeated and spatial validation, plus broader prior sensitivity checks.',65,594,1150,23,max_h=61)
-note(s,'Accounting for parameter uncertainty changes probabilistic prediction more visibly than the central rainfall pattern in this example, but the improvement is modest. The main structural choice supported by validation is the logarithmic response scale; covariance-family rankings are much less decisive and vary by score. The range is weakly determined compared with the stability of the elevation coefficient across two priors. The posterior predictive distribution captures parameter uncertainty within the fixed structure, not uncertainty in the structure itself. Conclusions are conditional on a single random partition and do not validate extrapolation. Next steps would be repeated or spatially separated validation and broader sensitivity checks. Thank you.',55)
+tx(s,'Scope: original random split; selection uncertainty omitted; extrapolation not validated.',65,548,1150,23,color=MUTED,max_h=61)
+tx(s,'Next: spatial validation and broader prior sensitivity checks.',65,594,1150,23,max_h=61)
+note(s,'Accounting for parameter uncertainty changes probabilistic prediction more visibly than the central rainfall pattern in this example, but the improvement is modest. The main structural choice supported by validation is the logarithmic response scale; covariance-family rankings are much less decisive and vary by score. The range is weakly determined compared with the stability of the elevation coefficient across two priors. The posterior predictive distribution captures parameter uncertainty within the fixed structure, not uncertainty in the structure itself. In the original partition shown here, calibrated ML improves IS from 1009.55 to 1002.56, while Bayesian achieves 980.65. This comparison does not establish a universal winner. These conclusions are conditional on the original random partition and do not validate extrapolation. Next steps include spatially separated validation and broader sensitivity checks. Thank you.',45)
 
 # Footer/progress and structural checks.
-assert len(p.slides)==14
+assert len(p.slides)==15
 for i,s in enumerate(p.slides):
- tx(s,f'{i+1:02d} / 14',1130,678,98,18,color=MUTED)
- for j in range(14):rect(s,52+j*84,713,79,3,B if j<=i else BORDER,False,False)
+ tx(s,f'{i+1:02d} / 15',1130,678,98,18,color=MUTED)
+ for j in range(15):rect(s,52+j*78.4,713,73.4,3,B if j<=i else BORDER,False,False)
 out=ROOT/'Spatial_Statistics_Professor_Revision.pptx';p.save(out)
-q=Presentation(out);assert len(q.slides)==14
+q=Presentation(out);assert len(q.slides)==15
 assert zipfile.ZipFile(out).testzip() is None
 text='\n'.join(sh.text for sl in q.slides for sh in sl.shapes if sh.has_text_frame)
 for phrase in ['Elevation gives a baseline','Allow parameter values to vary','RMSE breaks an exact score tie','Precision agriculture']:
@@ -230,4 +249,4 @@ for phrase in ['Elevation gives a baseline','Allow parameter values to vary','RM
 (ROOT/'slide_text.txt').write_text('\n\n'.join(f'SLIDE {i+1}\n'+'\n'.join(sh.text for sh in sl.shapes if sh.has_text_frame) for i,sl in enumerate(q.slides)))
 (ROOT/'textboxes.json').write_text(json.dumps(boxes,indent=2))
 print(out)
-print('Verified: 14 slides; requested wording removed; speaker notes total 880 seconds.')
+print('Verified: 15 slides; requested wording removed; speaker notes total 890 seconds.')

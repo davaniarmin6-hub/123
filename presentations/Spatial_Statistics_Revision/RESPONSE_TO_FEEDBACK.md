@@ -1,16 +1,16 @@
 # Response to the presentation feedback
 
-This revision reduces the presentation from **25 to 14 slides**. It retains the HW4 → HW5 narrative and makes the main question explicit:
+This revision reduces the presentation from **25 to 15 slides**, including a supplementary original-partition interval-calibration comparison. It retains the HW4 → HW5 narrative and makes the main question explicit:
 
 > How much does accounting for parameter uncertainty affect spatial prediction and the assessment of predictive uncertainty?
 
-The speaker notes allocate approximately **14 minutes 40 seconds**, leaving a short transition margin. This is a speaking guide, not a measured rehearsal. The revised HW4 and HW5 reports remain unchanged.
+The speaker notes allocate approximately **14 minutes 50 seconds**, leaving a short transition margin. This is a speaking guide, not a measured rehearsal. The revised HW4 and HW5 reports remain unchanged.
 
 ## Feedback → change → result
 
 | Feedback | Revision | New slide(s) |
 |---|---|---|
-| Too long; too much familiar methodology | Removed Tobler's-law and industry-applications slides, the numerical teaching example, extended kriging explanations and posterior-sampling tutorial. Combined the introduction and used a results-based final slide rather than a separate thank-you slide. | All; 14-slide deck |
+| Too long; too much familiar methodology | Removed Tobler's-law and industry-applications slides, the numerical teaching example, extended kriging explanations and posterior-sampling tutorial. Combined the introduction and used a results-based final slide rather than a separate thank-you slide. | All; 15-slide deck |
 | Old slide 3: clarify the relationship between homeworks | HW4 specifies, estimates by ML and selects a geostatistical structure by predictive validation. HW5 retains that selected structure and changes to Bayesian estimation and prediction. | 2, 9 |
 | Old slide 6: replace “Elevation gives a baseline” | Used the requested title “Elevation explains part of the spatial variability in rainfall”. Described elevation consistently as a covariate and the relationship as an association, not causation. | 3, 8 |
 | Old slide 7: symmetry is insufficient; add a formal test accounting for spatial dependence | Added a Shapiro–Wilk statistic calibrated by 9,999 spatial parametric simulations at the actual station locations. Refit the exploratory OLS trend in every simulation. The plot residuals include elevation, east and north on both scales. Raw p = 0.0002; log p = 0.2925. These are model-conditional diagnostics, not proof of joint Gaussianity. | 4; analysis details below |
@@ -18,10 +18,10 @@ The speaker notes allocate approximately **14 minutes 40 seconds**, leaving a sh
 | Old slide 9: explain the criterion hierarchy and compare IS, RMSE and CRPS | Kept IS primary because central 95% prediction intervals were a stated HW4 target. Distinguished mean accuracy (RMSE), whole-distribution quality (CRPS), and interval quantiles (IS). Added CRPS for all 12 candidates using exactly the original folds and predictive distributions. IS/RMSE choose spherical; CRPS chooses exponential. All three choose log rainfall plus elevation. | 6–7 |
 | Old slide 9: exact ties and practically negligible differences | Verified that no exact IS tie occurred. Removed the tie-break rule from the presentation. Reported the 0.60% IS gap between spherical and Matérn and the 0.11% CRPS gap between exponential and spherical. The notes report that spherical beats Matérn on fold IS in only two of five folds. Near ties are interpreted by size and stability, without a significance claim. | 6–7 |
 | Old slide 14: “allow parameter values to vary” is misleading | Replaced it with epistemic uncertainty represented by the joint posterior and integration of conditional predictive distributions over that posterior. Clarified fold-specific training posteriors and the final full-data posterior. | 9 |
-| Emphasise scale vs covariance choice | Every log model has lower IS than every original-scale model. The preferred covariance family changes with scoring criterion, with very small gaps. The spherical model remains a reasonable working choice, not a uniquely established covariance truth. | 7, 14 |
+| Emphasise scale vs covariance choice | Every log model has lower IS than every original-scale model. The preferred covariance family changes with scoring criterion, with very small gaps. The spherical model remains a reasonable working choice, not a uniquely established covariance truth. | 7, 15 |
 | Emphasise uncertain range vs stable elevation coefficient | Retained the parameter table and 90–370 km range credible interval. Discussed limited range identification, range–partial-sill dependence (posterior correlation ≈ 0.79), and the comparatively stable elevation association. | 10–11 |
-| Emphasise 2.86% IS gain vs 0.72 mm MAE gain and similar maps | Retained the comparison, added the reported fold-specific IS changes, and interpreted modest probabilistic-scoring gains alongside almost unchanged central forecasts. No claim of significant or universal improvement. | 12–14 |
-| Give prominence to results and limitations | Retained the prior sensitivity comparison, maps, coverage below nominal 95%, one random partition, selection optimism/uncertainty, and extrapolation limits. | 6–7, 10–14 and notes |
+| Emphasise 2.86% IS gain vs 0.72 mm MAE gain and similar maps | Retained the comparison, added the reported fold-specific IS changes, and interpreted modest probabilistic-scoring gains alongside almost unchanged central forecasts. No claim of significant or universal improvement. | 12, 14–15 |
+| Give prominence to results and limitations | Retained the prior sensitivity comparison, maps, coverage below nominal 95%, one random partition, selection optimism/uncertainty, and extrapolation limits. | 6–7, 10–15 and notes |
 
 ## Additional computation: model-choice criteria
 
@@ -78,4 +78,4 @@ The revised deck does not add interval-width comparisons, an explanation of the 
 
 ## Reproduction and verification
 
-See `README.md` for commands. R 4.5.0 and geoR 1.9-6 were used; `results/sessionInfo.txt` records the runtime. The presentation was opened/exported through LibreOffice, all 14 slides were rendered and visually inspected, and the PPTX ZIP structure and page count were checked.
+See `README.md` for commands. R 4.5.0 and geoR 1.9-6 were used; `results/sessionInfo.txt` records the runtime. The presentation was opened/exported through LibreOffice, all 15 slides were rendered and visually inspected, and the PPTX ZIP structure and page count were checked.

@@ -11,7 +11,8 @@ Maximum Likelihood kriging → Bayesian kriging
 Mojtaba Alinejad
 Professor: Giovanna Jona Lasinio
 Spatial Statistics · Homework 4 & revised Homework 5
-01 / 14
+01 / 15
+
 
 
 
@@ -43,7 +44,8 @@ Specify candidates, estimate by ML, select by predictive validation.
 HW5: change the inferential approach
 Retain log rainfall + elevation + spherical covariance. Use Bayesian
 estimation and prediction.
-02 / 14
+02 / 15
+
 
 
 
@@ -73,7 +75,8 @@ Substantial variation remains
 at similar elevations.
 
 Elevation is a covariate; remaining spatial dependence belongs in the residual model.
-03 / 14
+03 / 15
+
 
 
 
@@ -103,7 +106,8 @@ W = 0.947 · spatially calibrated p = 0.0002
 W = 0.989 · spatially calibrated p = 0.2925
 
 Raw-scale null rejected; log-scale null not rejected. This is not proof of joint Gaussianity.
-04 / 14
+04 / 15
+
 
 
 
@@ -146,7 +150,8 @@ A smoother alternative to exponential covariance. κ = 0.5 would duplicate the e
 assumes one mean-square derivative.
 
 Fixing κ keeps the comparison manageable, but does not estimate smoothness from these data.
-05 / 14
+05 / 15
+
 
 
 
@@ -205,7 +210,8 @@ Log + elevation + exponential
 98.66
 
 No exact IS tie occurred. Near ties call for judging effect size and stability, not a tie-break rule.
-06 / 14
+06 / 15
+
 
 
 
@@ -237,7 +243,8 @@ CRPS prefers exponential by
 only 0.11% over spherical.
 
 Spherical is a reasonable working choice; the scores do not establish a uniquely best family.
-07 / 14
+07 / 15
+
 
 
 
@@ -265,7 +272,8 @@ Partial sill 0.1363 · Total sill 0.1557
 Variance units: squared log rainfall
 
 Elevation association: about 4.05% higher median rainfall per 100 m, within the fitted trend.
-08 / 14
+08 / 15
+
 
 
 
@@ -312,7 +320,8 @@ Nugget / partial sill
 Uniform on 0, 0.05, …, 1.5
 
 Each validation fold has its own training posterior; the final posterior uses all 189 stations.
-09 / 14
+09 / 15
+
 
 
 
@@ -386,7 +395,8 @@ Several range–variance combinations remain plausible.
 Range and partial sill have posterior correlation ≈ 0.79.
 
 Uncertain covariance parameters do not automatically imply very different spatial predictions.
-10 / 14
+10 / 15
+
 
 
 
@@ -439,7 +449,8 @@ Different parameters are informed differently by the data.
 Long-distance covariance is less firmly determined; the positive elevation association persists.
 
 Sensitivity is parameter-specific. This check does not show that the entire analysis is prior-driven.
-11 / 14
+11 / 15
+
 
 
 
@@ -494,7 +505,8 @@ Lower Bayesian IS
 in 3 of 5 folds.
 
 A modest change in predictive uncertainty can improve IS while central predictions stay similar.
-12 / 14
+12 / 15
+
 
 
 
@@ -513,16 +525,39 @@ A modest change in predictive uncertainty can improve IS while central predictio
 SLIDE 13
 
 
-HW5 | MAPS & LIMITATIONS
-The median rainfall maps are very similar
-Revised HW5 pp. 14–16. Both maps show predictive medians in mm, using the same colour scale.
+FOLLOW-UP | INTERVAL CALIBRATION
+Can calibrating ML intervals improve the score?
+Original five-fold partition (seed 3996). Calibration uses training data only; lower Interval Score is better.
 
-Maximum Likelihood kriging
+Why investigate calibration?
+Close ML–Bayesian results prompted a check: can ML reduce penalties for observations outside its intervals?
+Keep ML predictive medians fixed. Tune log-scale predictive spread.
+
+1 TRAIN
+Inner cross-validation chooses the
+spread adjustment with the lowest
+IS.
+
+2 FREEZE
+Keep that adjustment fixed before
+evaluating the held-out fold.
+
+3 TEST
+Score the adjusted intervals on
+the original outer test fold.
+
+ML kriging
+IS = 1,009.55
+
+Calibrated ML kriging
+IS = 1,002.56
 
 Bayesian kriging
+IS = 980.65
 
-Similar medians do not mean identical predictive distributions. Extrapolation remains uncertain.
-13 / 14
+Calibration improved ML; Bayesian had the lowest IS of the three methods on this split.
+13 / 15
+
 
 
 
@@ -541,6 +576,35 @@ Similar medians do not mean identical predictive distributions. Extrapolation re
 SLIDE 14
 
 
+HW5 | MAPS & LIMITATIONS
+The median rainfall maps are very similar
+Revised HW5 pp. 14–16. Both maps show predictive medians in mm, using the same colour scale.
+
+Maximum Likelihood kriging
+
+Bayesian kriging
+
+Similar medians do not mean identical predictive distributions. Extrapolation remains uncertain.
+14 / 15
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SLIDE 15
+
+
 ANSWER TO THE PRESENTATION QUESTION
 Parameter uncertainty matters, but the predictive gains are modest
 Findings are conditional on this dataset, selected model structure, priors and validation split.
@@ -554,8 +618,22 @@ Range is not precisely identified
 Its posterior is dispersed and prior-sensitive; elevation is more stable.
 
 03
-Prediction changes are modest
-IS improves 2.86%; MAE improves 0.72 mm; median maps stay similar.
-Limits: one random split; selection uncertainty omitted; extrapolation not validated.
-Next: repeated and spatial validation, plus broader prior sensitivity checks.
-14 / 14
+Gains remain modest on the original split
+Bayesian has the lowest IS, including against calibrated ML; maps stay similar.
+Scope: original random split; selection uncertainty omitted; extrapolation not validated.
+Next: spatial validation and broader prior sensitivity checks.
+15 / 15
+
+
+
+
+
+
+
+
+
+
+
+
+
+

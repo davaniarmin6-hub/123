@@ -5,7 +5,7 @@
 - [Response to feedback, with statistical details](RESPONSE_TO_FEEDBACK.md)
 - [گزارش تغییرات فارسی](CHANGES_FA.md)
 
-The deck has **14 slides**, based on revised HW4 and HW5. New analyses are the spatially calibrated normality diagnostic and CRPS comparison. The existing HW5 posterior results and maps are retained from the report. Source repository head at analysis time: `ecdf7a9a5a1d70750583c21542ffcaf53449bacc`.
+The deck has **15 slides**, based on revised HW4 and HW5. New analyses are the spatially calibrated normality diagnostic and CRPS comparison. The existing HW5 posterior results and maps are retained from the report. Source repository head at analysis time: `ecdf7a9a5a1d70750583c21542ffcaf53449bacc`.
 
 ## Reproduce the additional analyses
 
@@ -38,3 +38,9 @@ PDF export needs LibreOffice. The renderer first uses a standard installation an
 - No exact IS tie occurred; the original fallback criterion was never invoked.
 
 The working normality null uses elevation plus coordinates and spherical covariance; it is distinct from the final elevation-only model. See the response document for limitations and calibration details.
+
+## Supplementary interval-calibration slide
+
+Slide 13 evaluates ML interval calibration on the original five-fold partition (seed 3996), before the median-map comparison. ML medians remain unchanged. Within each outer training set, three repetitions of inner five-fold CV select a multiplier in [1, 3] for log-scale predictive standard deviation by minimising mean 95% Interval Score in mm. The multiplier is fixed before scoring the held-out outer fold. This postprocessing does not guarantee nominal coverage.
+
+The original-partition scores in `results/calibration_original_scores.csv` are ML **1009.55**, calibrated ML **1002.56**, and Bayesian **980.65**. Bayesian has the lowest IS of these three methods on this partition; the statement is not a universal ranking. The deck reports this original-partition comparison. Suggested speaker-note timings total 890 seconds (14 min 50 s), not a measured rehearsal.
